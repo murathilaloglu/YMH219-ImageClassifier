@@ -62,7 +62,7 @@ public partial class MainForm : Form
         {
             TrainingSummary summary = await Task.Run(() => trainer.Train(dataset, modelPath, maxPerClass, epochs));
 
-            AppendLog($"Doğruluk (micro): {summary.MicroAccuracy:P2} | (macro): {summary.MacroAccuracy:P2} | LogLoss: {summary.LogLoss:F3}");
+            AppendLog($"Test doğruluğu (micro): {summary.MicroAccuracy:P2} | (macro): {summary.MacroAccuracy:P2} | test görüntüsü: {summary.TestCount}");
             txtModelPath.Text = modelPath;
             TryLoadModel(modelPath, showSuccess: false);
 

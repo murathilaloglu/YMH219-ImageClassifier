@@ -64,7 +64,7 @@ tahmin ayrı servis sınıflarındadır.
 ## Temel Özellikler
 
 - En az 2 kategorili etiketli veri setiyle kodla model eğitimi (%80 eğitim / %20 test ayrımı)
-- Eğitim sonunda test doğruluğu (micro/macro accuracy, log-loss) raporu ve canlı eğitim logu
+- Eğitim sonunda test doğruluğu (micro/macro accuracy) raporu ve canlı eğitim logu
 - Görüntü seçme ve PictureBox'ta gösterme
 - Tahmin edilen etiket + güven skoru (olasılık) ve güven çubuğu
 - **Tüm sınıfların güven skorlarını** listeleme *(isteğe bağlı geliştirme)*

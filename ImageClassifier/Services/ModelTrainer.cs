@@ -44,7 +44,6 @@ public class ModelTrainer
         {
             FeatureColumnName = "ImageBytes",
             LabelColumnName = "LabelKey",
-            PredictedLabelColumnName = "PredictedLabelKey",
             Arch = ImageClassificationTrainer.Architecture.ResnetV250,
             Epoch = epochs,
             BatchSize = 10,
@@ -57,26 +56,40 @@ public class ModelTrainer
         var pipeline = preprocess
             .Append(_mlContext.MulticlassClassification.Trainers.ImageClassification(options))
             .Append(_mlContext.Transforms.Conversion.MapKeyToValue(
-                outputColumnName: "PredictedLabel", inputColumnName: "PredictedLabelKey"));
+                outputColumnName: "PredictedLabel", inputColumnName: "PredictedLabel"));
 
         Log?.Invoke("Eğitim başladı (ilk çalıştırmada ResNet modeli indirilir, biraz sürebilir)...");
         ITransformer model = pipeline.Fit(split.TrainSet);
 
         Log?.Invoke("Test seti ile değerlendiriliyor...");
-        var metrics = _mlContext.MulticlassClassification.Evaluate(
-            model.Transform(split.TestSet), labelColumnName: "LabelKey", predictedLabelColumnName: "PredictedLabelKey");
+        var testRows = _mlContext.Data
+            .CreateEnumerable<EvaluationRow>(model.Transform(split.TestSet), reuseRowObject: false)
+            .ToList();
+        double microAccuracy = testRows.Count == 0 ? 0 :
+            testRows.Count(r => r.Label == r.PredictedLabel) / (double)testRows.Count;
+        double macroAccuracy = testRows.Count == 0 ? 0 : testRows
+            .GroupBy(r => r.Label)
+            .Average(g => g.Count(r => r.Label == r.PredictedLabel) / (double)g.Count());
+        Log?.Invoke($"Test seti: {testRows.Count} görüntü");
 
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(modelPath))!);
         _mlContext.Model.Save(model, all.Schema, modelPath);
         Log?.Invoke($"Model kaydedildi: {modelPath}");
 
-        return new TrainingSummary(images.Count, classes, metrics.MicroAccuracy, metrics.MacroAccuracy, metrics.LogLoss);
+        return new TrainingSummary(images.Count, classes, testRows.Count, microAccuracy, macroAccuracy);
     }
 }
 
 public record TrainingSummary(
     int ImageCount,
     IReadOnlyList<string> Classes,
+    int TestCount,
     double MicroAccuracy,
-    double MacroAccuracy,
-    double LogLoss);
+    double MacroAccuracy);
+
+/// <summary>Test setindeki gerçek etiket ile tahmin edilen etiketi okumak için.</summary>
+internal class EvaluationRow
+{
+    public string Label { get; set; } = string.Empty;
+    public string PredictedLabel { get; set; } = string.Empty;
+}
