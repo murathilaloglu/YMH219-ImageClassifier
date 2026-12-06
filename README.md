@@ -6,7 +6,7 @@ Seçilen bir görüntünün hangi kategoriye ait olduğunu tahmin eden Windows F
 `ImageClassification` eğiticisiyle (ResNet v2 50 üzerinde transfer learning) **kodla** eğitilir, `.zip` olarak
 kaydedilir ve uygulama içinden yüklenip `Predict` ile kullanılır.
 
-**Öğrenci:** Ad Soyad — Öğrenci No: XXXXXXXXX
+**Öğrenci:** Murat Hilaloğlu — Öğrenci No: XXXXXXXXX
 
 ## Kullanılan Teknolojiler / NuGet Paketleri
 
@@ -83,12 +83,17 @@ tahmin ayrı servis sınıflarındadır.
 | Kullanılan görüntü | Sınıf başına 100 (toplam 500) — arayüzden değiştirilebilir |
 | Mimari | ResNet v2 50 (transfer learning) |
 | Epoch / Batch | 20 / 10 |
-| Eğitim ortamı | CPU — *(işlemci modelinizi yazın)* |
-| Test doğruluğu | *(eğitim sonunda çıkan değeri yazın)* |
+| Eğitim ortamı | CPU — Intel Core i7-13620H, 16 GB RAM, Windows 11 (GPU kullanılmadı) |
+| Test doğruluğu | **%85,85** (micro) / %85,35 (macro) — 106 test görüntüsü |
+| Eğitim süresi | ~3 dakika |
 
 ## Ekran Görüntüleri
 
+**Eğitim tamamlandı — test doğruluğu ve eğitim logu:**
+
 ![Eğitim ekranı](docs/screenshots/egitim.png)
+
+**Tekli tahmin (güven skorları) ve eğitimde kullanılmamış 5 görüntü üzerinde toplu tahmin:**
 
 ![Tahmin ekranı](docs/screenshots/tahmin.png)
 
@@ -96,5 +101,6 @@ tahmin ayrı servis sınıflarındadır.
 
 - Eğitim yalnızca Windows x64'te çalışır (TensorFlow yerel kütüphanesi). CPU'da eğitim, görüntü sayısına göre birkaç dakika sürebilir.
 - Model yalnızca eğitildiği kategorileri tanır; alakasız bir görüntü de en yakın kategoriye atanır.
+- Örnek klasördeki 5 görüntüden 4'ü doğru sınıflandı; bir gül fotoğrafı %40,9 güvenle *dandelion* tahmin edildi. Benzer renk/doku içeren sınıflar karışabiliyor.
 - Küçük veri setinde doğruluk sınırlıdır; sınıf başına görüntü sayısı artırılarak iyileştirilebilir.
 - Geliştirme fikirleri: GPU desteği (`SciSharp.TensorFlow.Redist-Windows-GPU`), veri artırma (augmentation), sürükle-bırak ile görüntü seçme.
