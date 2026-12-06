@@ -1,0 +1,31 @@
+# Visual Studio / .NET derleme çıktıları
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+packages/
+*.nupkg
+
+# ML.NET / TensorFlow geçici dosyaları
+**/workspace/
+**/tfhub_modules/
+*.meta
+resnet_v2_50_299.meta
+
+# Veri seti ve eğitilmiş model (büyük dosyalar repoya yüklenmez)
+Data/
+data/
+*.tgz
+*.zip
+!docs/**
+
+# İşletim sistemi
+Thumbs.db
+.DS_Store
