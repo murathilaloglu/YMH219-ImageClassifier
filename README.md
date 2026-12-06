@@ -6,7 +6,7 @@ Seçilen bir görüntünün hangi kategoriye ait olduğunu tahmin eden Windows F
 `ImageClassification` eğiticisiyle (ResNet v2 50 üzerinde transfer learning) **kodla** eğitilir, `.zip` olarak
 kaydedilir ve uygulama içinden yüklenip `Predict` ile kullanılır.
 
-**Öğrenci:** Murat Hilaloğlu — Öğrenci No: XXXXXXXXX
+**Öğrenci:** Murat Hilaloğlu — Öğrenci No: 240541025
 
 ## Kullanılan Teknolojiler / NuGet Paketleri
 
