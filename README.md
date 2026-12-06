@@ -12,7 +12,7 @@ kaydedilir ve uygulama içinden yüklenip `Predict` ile kullanılır.
 
 | Teknoloji | Açıklama |
 |---|---|
-| C# / .NET 8 (`net8.0-windows`) | Windows Forms masaüstü uygulaması |
+| C# / .NET 10 (`net10.0-windows`) | Windows Forms masaüstü uygulaması |
 | `Microsoft.ML` 3.0.1 | ML.NET çekirdek kütüphanesi |
 | `Microsoft.ML.ImageAnalytics` 3.0.1 | Görüntü yükleme dönüşümleri (`LoadRawImageBytes`) |
 | `Microsoft.ML.Vision` 3.0.1 | `ImageClassificationTrainer` (transfer learning) |
@@ -40,7 +40,7 @@ tahmin ayrı servis sınıflarındadır.
 
 ## Kurulum ve Çalıştırma
 
-1. **Gereksinimler:** Windows 10/11 (x64), Visual Studio 2022 (.NET masaüstü geliştirme iş yükü), .NET 8 SDK.
+1. **Gereksinimler:** Windows 10/11 (x64), Visual Studio 2022 (.NET masaüstü geliştirme iş yükü), .NET 10 SDK.
 2. Depoyu klonlayın:
    ```
    git clone https://github.com/murathilaloglu/YMH219-ImageClassifier.git
