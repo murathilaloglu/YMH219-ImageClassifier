@@ -11,6 +11,9 @@ public partial class MainForm : Form
     private static readonly string DefaultModelPath =
         Path.Combine(AppContext.BaseDirectory, "MLModel", "model.zip");
 
+    /// <summary>Uygulama klasöründen yukarı doğru çıkarak proje kökündeki Data klasörünü bulur.</summary>
+    private static readonly string? DataFolder = FindDataFolder();
+
     private const string ImageFilter = "Görüntü dosyaları|*.jpg;*.jpeg;*.png;*.bmp";
 
     public MainForm()
@@ -21,6 +24,10 @@ public partial class MainForm : Form
     private void MainForm_Load(object? sender, EventArgs e)
     {
         txtModelPath.Text = DefaultModelPath;
+
+        // Varsayılan veri seti: proje kökündeki Data\flower_photos (varsa)
+        if (DataFolder != null && Directory.Exists(Path.Combine(DataFolder, "flower_photos")))
+            txtDataset.Text = Path.Combine(DataFolder, "flower_photos");
 
         toolTip.SetToolTip(txtDataset, "Her kategori için bir alt klasör içeren klasör (ör. Data\\flower_photos)");
         toolTip.SetToolTip(numMaxPerClass, "Eğitimi hızlandırmak için her kategoriden alınacak en fazla görüntü (0 = hepsi)");
@@ -36,7 +43,11 @@ public partial class MainForm : Form
 
     private void btnBrowseDataset_Click(object? sender, EventArgs e)
     {
-        using var dlg = new FolderBrowserDialog { Description = "Kategori alt klasörlerini içeren veri seti klasörünü seçin" };
+        using var dlg = new FolderBrowserDialog
+        {
+            Description = "Kategori alt klasörlerini içeren veri seti klasörünü seçin",
+            InitialDirectory = DataFolder ?? string.Empty
+        };
         if (dlg.ShowDialog(this) == DialogResult.OK)
             txtDataset.Text = dlg.SelectedPath;
     }
@@ -126,7 +137,12 @@ public partial class MainForm : Form
     {
         if (!EnsureModelLoaded()) return;
 
-        using var dlg = new OpenFileDialog { Filter = ImageFilter, Title = "Sınıflandırılacak görüntüyü seçin" };
+        using var dlg = new OpenFileDialog
+        {
+            Filter = ImageFilter,
+            Title = "Sınıflandırılacak görüntüyü seçin",
+            InitialDirectory = DataFolder ?? string.Empty
+        };
         if (dlg.ShowDialog(this) != DialogResult.OK) return;
 
         string path = dlg.FileName;
@@ -155,7 +171,11 @@ public partial class MainForm : Form
     {
         if (!EnsureModelLoaded()) return;
 
-        using var dlg = new FolderBrowserDialog { Description = "Toplu tahmin için görüntü klasörünü seçin" };
+        using var dlg = new FolderBrowserDialog
+        {
+            Description = "Toplu tahmin için görüntü klasörünü seçin",
+            InitialDirectory = DataFolder ?? string.Empty
+        };
         if (dlg.ShowDialog(this) != DialogResult.OK) return;
 
         SetBusy(true, "Klasördeki görüntüler sınıflandırılıyor...");
@@ -217,6 +237,18 @@ public partial class MainForm : Form
     }
 
     // ---------------- Yardımcı metotlar ----------------
+
+    private static string? FindDataFolder()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        for (int i = 0; i < 7 && dir != null; i++, dir = dir.Parent)
+        {
+            string candidate = Path.Combine(dir.FullName, "Data");
+            if (Directory.Exists(candidate))
+                return candidate;
+        }
+        return null;
+    }
 
     private bool EnsureModelLoaded()
     {
